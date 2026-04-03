@@ -470,6 +470,12 @@ Usage notes:
 </skill>
 
 <skill>
+<name>fact-check</name>
+<description>对方案文档、代码 CR 结论、技术结论等可验证断言进行事实核查：结合本仓库源码与配置、官方文档、发行说明与源码取证，输出已证实/已证伪/部分成立/无法核实分级及出处。在用户要求事实核查、核对官方文档或源码、质疑方案与评审中的技术断言时使用。</description>
+<location>project</location>
+</skill>
+
+<skill>
 <name>tech-proposal-reviewer</name>
 <description>指导 AI Agent 从多个专业角色视角（前端专家、后端专家、产品经理、交互设计师）评审技术方案文档，并生成综合评审报告。</description>
 <location>global</location>
@@ -479,3 +485,31 @@ Usage notes:
 <!-- SKILLS_TABLE_END -->
 
 </skills_system>
+
+## Cursor Cloud specific instructions
+
+### 项目性质
+
+这是一个纯文档/技能集合仓库，**不包含可运行的应用服务**。主要内容为 Markdown 格式的 SKILL.md 文档和少量 Node.js 辅助脚本。
+
+### 依赖安装
+
+- 唯一的 npm 依赖是 `handlebars`（devDependency），运行 `npm install` 即可。
+- 原始 `package-lock.json` 中 resolved URL 指向内部 Alibaba npm 镜像（`registry.anpm.alibaba-inc.com`），在外部网络环境下需删除 lockfile 后重新安装：`rm -f package-lock.json && npm install`。
+
+### 可运行的脚本
+
+仓库中有 4 个 Node.js 辅助脚本，可用于验证环境是否正常：
+
+| 脚本 | 用途 | 示例命令 |
+|------|------|----------|
+| `skills/proposal-reviewer/scripts/generate-html.js` | 生成 HTML 评审报告 | `node skills/proposal-reviewer/scripts/generate-html.js <input.json> <output.html>` |
+| `skills/proposal-reviewer/scripts/generate-markdown.js` | 生成 Markdown 评审报告 | `node skills/proposal-reviewer/scripts/generate-markdown.js <input.json> <output.md>` |
+| `skills/page-skill-creator/scripts/init_page_skill.js` | 初始化 PageSkill 目录结构 | `node skills/page-skill-creator/scripts/init_page_skill.js <skill-name> --path <dir>` |
+| `skills/react-to-rax/scripts/alias-to-relative.js` | 将路径别名转换为相对路径 | `node skills/react-to-rax/scripts/alias-to-relative.js --file <file> --src-dir <dir>` |
+
+### 注意事项
+
+- 无 lint、test、build 框架配置，无需运行这些命令。
+- 无 CI/CD 配置、无 Docker、无 `.devcontainer`。
+- 提交信息须使用中文。
