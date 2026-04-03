@@ -470,6 +470,12 @@ Usage notes:
 </skill>
 
 <skill>
+<name>fact-check</name>
+<description>对方案文档、代码 CR 结论、技术结论等可验证断言进行事实核查：结合本仓库源码与配置、官方文档、发行说明与源码取证，输出已证实/已证伪/部分成立/无法核实分级及出处。在用户要求事实核查、核对官方文档或源码、质疑方案与评审中的技术断言时使用。</description>
+<location>project</location>
+</skill>
+
+<skill>
 <name>tech-proposal-reviewer</name>
 <description>指导 AI Agent 从多个专业角色视角（前端专家、后端专家、产品经理、交互设计师）评审技术方案文档，并生成综合评审报告。</description>
 <location>global</location>
